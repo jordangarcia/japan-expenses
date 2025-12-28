@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Japan Trip 2024 ✧ Expense Tracker ✧</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Kosugi+Maru&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Kosugi Maru', sans-serif;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 25%, #6c5ce7 50%, #a29bfe 75%, #fd79a8 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating decorations */
+        .sakura {
+            position: fixed;
+            font-size: 24px;
+            animation: fall linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0.3; }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            border: 4px solid #2d3436;
+            box-shadow: 8px 8px 0 #2d3436;
+            position: relative;
+        }
+
+        header::before {
+            content: "★ 日本旅行 ★";
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ff6b9d;
+            color: white;
+            padding: 5px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            border: 3px solid #2d3436;
+        }
+
+        h1 {
+            font-family: 'Dela Gothic One', cursive;
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, #ff6b9d, #c44569, #6c5ce7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #636e72;
+        }
+
+        .mascot {
+            font-size: 4rem;
+            margin: 10px 0;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 4px solid #2d3436;
+            box-shadow: 8px 8px 0 #2d3436;
+            position: relative;
+        }
+
+        .section h2 {
+            font-family: 'Dela Gothic One', cursive;
+            font-size: 1.4rem;
+            color: #2d3436;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section h2::after {
+            content: "";
+            flex: 1;
+            height: 3px;
+            background: repeating-linear-gradient(90deg, #ff6b9d 0px, #ff6b9d 10px, transparent 10px, transparent 20px);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        th {
+            background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+            color: white;
+            padding: 12px 8px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        th:first-child { border-radius: 10px 0 0 0; }
+        th:last-child { border-radius: 0 10px 0 0; }
+
+        td {
+            padding: 10px 8px;
+            border-bottom: 2px dashed #dfe6e9;
+        }
+
+        tr:nth-child(even) {
+            background: #ffeef5;
+        }
+
+        tr:hover {
+            background: #fff0f5;
+            transform: scale(1.01);
+            transition: all 0.2s;
+        }
+
+        .amount {
+            font-weight: bold;
+            color: #6c5ce7;
+        }
+
+        .paid-by {
+            background: #fdcb6e;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            border: 2px solid #2d3436;
+        }
+
+        .paid-by.jordan { background: #74b9ff; }
+        .paid-by.alison { background: #fd79a8; }
+        .paid-by.dennis { background: #55efc4; }
+
+        .final-tally {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            border: 4px solid #2d3436;
+        }
+
+        .final-tally h2 {
+            color: #2d3436;
+        }
+
+        .tally-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .tally-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            border: 3px solid #2d3436;
+            box-shadow: 4px 4px 0 #2d3436;
+            transition: transform 0.2s;
+        }
+
+        .tally-card:hover {
+            transform: translateY(-5px) rotate(1deg);
+        }
+
+        .tally-card.owes {
+            border-color: #e17055;
+        }
+
+        .tally-card.owed {
+            border-color: #00b894;
+        }
+
+        .tally-card .name {
+            font-family: 'Dela Gothic One', cursive;
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .tally-card .direction {
+            font-size: 0.9rem;
+            color: #636e72;
+            margin-bottom: 10px;
+        }
+
+        .tally-card .amount-big {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .tally-card.owed .amount-big {
+            color: #00b894;
+        }
+
+        .tally-card.owes .amount-big {
+            color: #e17055;
+        }
+
+        .party-badge {
+            display: inline-block;
+            background: #2d3436;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: white;
+            text-shadow: 2px 2px 0 #2d3436;
+        }
+
+        footer .emoji-train {
+            font-size: 2rem;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .sparkle {
+            display: inline-block;
+            animation: sparkle 1.5s infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.8); }
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8rem; }
+            table { font-size: 0.75rem; }
+            th, td { padding: 8px 4px; }
+            .tally-card .amount-big { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating sakura petals -->
+    <div class="sakura" style="left: 10%; animation-duration: 10s; animation-delay: 0s;">🌸</div>
+    <div class="sakura" style="left: 20%; animation-duration: 12s; animation-delay: 2s;">✿</div>
+    <div class="sakura" style="left: 35%; animation-duration: 8s; animation-delay: 1s;">🌸</div>
+    <div class="sakura" style="left: 50%; animation-duration: 15s; animation-delay: 3s;">🍡</div>
+    <div class="sakura" style="left: 65%; animation-duration: 11s; animation-delay: 0.5s;">🌸</div>
+    <div class="sakura" style="left: 80%; animation-duration: 9s; animation-delay: 4s;">⭐</div>
+    <div class="sakura" style="left: 90%; animation-duration: 13s; animation-delay: 2.5s;">🌸</div>
+
+    <div class="container">
+        <header>
+            <div class="mascot">🍜🗾🚄</div>
+            <h1>Japan Trip Expenses</h1>
+            <p class="subtitle"><span class="sparkle">✨</span> Who Owes What Calculator <span class="sparkle">✨</span></p>
+        </header>
+
+        <div class="section">
+            <h2>🎌 Part 1: The OG Crew</h2>
+            <div class="party-badge">👥 Jordan • Luke • Alison</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Total</th>
+                        <th>Paid By</th>
+                        <th>Split</th>
+                        <th>Each</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>🍜 Vegan Ramen</td>
+                        <td class="amount">¥6,080</td>
+                        <td><span class="paid-by jordan">Jordan</span></td>
+                        <td>3 ppl</td>
+                        <td>¥2,027</td>
+                    </tr>
+                    <tr>
+                        <td>🛍️ Muji Shopping</td>
+                        <td class="amount">¥2,000</td>
+                        <td><span class="paid-by jordan">Jordan</span></td>
+                        <td>J + L</td>
+                        <td>¥1,000</td>
+                    </tr>
+                    <tr>
+                        <td>🌶️ Chili Pepper Restaurant</td>
+                        <td class="amount">¥7,400</td>
+                        <td><span class="paid-by jordan">Jordan</span></td>
+                        <td>3 ppl</td>
+                        <td>¥2,467</td>
+                    </tr>
+                    <tr>
+                        <td>🍳 Imabari Breakfast</td>
+                        <td class="amount">¥3,000</td>
+                        <td><span class="paid-by alison">Alison</span></td>
+                        <td>3 ppl</td>
+                        <td>¥1,000</td>
+                    </tr>
+                    <tr>
+                        <td>🧳 Luggage Forward</td>
+                        <td class="amount">¥2,660</td>
+                        <td><span class="paid-by jordan">Jordan</span></td>
+                        <td>L + A</td>
+                        <td>¥1,330</td>
+                    </tr>
+                    <tr>
+                        <td>🍱 Hakata Lunch</td>
+                        <td class="amount">¥5,900</td>
+                        <td><span class="paid-by jordan">Jordan</span></td>
+                        <td>3 ppl</td>
+                        <td>¥1,967</td>
+                    </tr>
+                    <tr>
+                        <td>⛩️ Temple Ticket</td>
+                        <td class="amount">¥4,200</td>
+                        <td><span class="paid-by jordan">Jordan</span></td>
+                        <td>3 ppl</td>
+                        <td>¥1,400</td>
+                    </tr>
+                    <tr>
+                        <td>🚄 Shinkansen (everyone)</td>
+                        <td class="amount">¥27,000</td>
+                        <td><span class="paid-by jordan">Jordan</span></td>
+                        <td>3 ppl</td>
+                        <td>¥9,000</td>
+                    </tr>
+                    <tr>
+                        <td>🚄 Shinkansen (Jordan's)</td>
+                        <td class="amount">¥9,000</td>
+                        <td><span class="paid-by alison">Alison</span></td>
+                        <td>Jordan</td>
+                        <td>¥9,000</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>🎎 Part 2: Squad Expanded</h2>
+            <div class="party-badge">👥 Jordan • Luke • Alison • Dennis</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Total</th>
+                        <th>Paid By</th>
+                        <th>Split</th>
+                        <th>Each</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>🍝 Ginza Soba</td>
+                        <td class="amount">¥8,460</td>
+                        <td><span class="paid-by alison">Alison</span></td>
+                        <td>4 ppl</td>
+                        <td>¥2,115</td>
+                    </tr>
+                    <tr>
+                        <td>🎩 Magic Show</td>
+                        <td class="amount">¥40,000</td>
+                        <td><span class="paid-by dennis">Dennis</span></td>
+                        <td>4 ppl</td>
+                        <td>¥10,000</td>
+                    </tr>
+                    <tr>
+                        <td>🍶 Ise Yueyoshi Drinks</td>
+                        <td class="amount">¥15,500</td>
+                        <td><span class="paid-by jordan">Jordan</span></td>
+                        <td>4 ppl</td>
+                        <td>¥3,875</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section final-tally">
+            <h2>💰 Final Tally 清算</h2>
+            <div class="tally-grid">
+                <div class="tally-card owed">
+                    <div class="name">Luke</div>
+                    <div class="direction">owes Jordan</div>
+                    <div class="amount-big">¥23,066</div>
+                </div>
+                <div class="tally-card owed">
+                    <div class="name">Alison</div>
+                    <div class="direction">owes Jordan</div>
+                    <div class="amount-big">¥16,181</div>
+                </div>
+                <div class="tally-card owes">
+                    <div class="name">Jordan</div>
+                    <div class="direction">owes Dennis</div>
+                    <div class="amount-big">¥6,125</div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="emoji-train">🚃🚃🚃💨</div>
+            <p>ありがとうございました！Thanks for the memories! 🇯🇵</p>
+        </footer>
+    </div>
+</body>
+</html>
